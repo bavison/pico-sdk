@@ -135,7 +135,7 @@ static __used void *_init_core_local_tls(void) {
     void *tls = __tls_bases[get_core_num()];
     _init_tls(tls);
     _set_tls(tls);
-    return tls - TLS_ADJUST;
+    return (uint8_t *)tls - TLS_ADJUST;
 }
 
 #if PICO_THREAD_LOCAL_THREAD_POINTER_VIA_ARM_EABI
