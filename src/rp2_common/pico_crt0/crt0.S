@@ -71,6 +71,14 @@
 #define PICO_CRT0_NO_DATA_COPY PICO_NO_FLASH
 #endif
 
+// Whether crt0 walks data_cpy_table. IAR does its own static initialisation
+// (see below), so it only needs the table for the copy of boot2 into BOOTRAM
+#if !PICO_CRT0_NO_DATA_COPY && (!defined(__IASMARM__) || (!PICO_RP2040 && PICO_EMBED_XIP_SETUP))
+#define CRT0_USE_DATA_CPY_TABLE 1
+#else
+#define CRT0_USE_DATA_CPY_TABLE 0
+#endif
+
 #ifdef NDEBUG
 #ifndef COLLAPSE_IRQS
 #define COLLAPSE_IRQS
@@ -572,7 +580,7 @@ _call_xip_setup:
 
     // In a NO_FLASH binary, don't perform .data etc copy, since it's loaded
     // in-place by the SRAM load. Still need to clear .bss
-#if !PICO_CRT0_NO_DATA_COPY
+#if CRT0_USE_DATA_CPY_TABLE
     adr r4, data_cpy_table
 
     // assume there is at least one entry
@@ -585,6 +593,15 @@ _call_xip_setup:
 2:
 #endif
 
+#ifdef __IASMARM__
+
+    // The IAR linker can compress static initialisers, which reduces image
+    // size, but requires that we use the IAR runtime to initialise statics
+ extern __iar_data_init3
+    bl __iar_data_init3
+
+#else
+
     // Zero out the BSS
     ldr r1, =__bss_start__
     ldr r2, =__bss_end__
@@ -595,6 +612,8 @@ bss_fill_loop:
 bss_fill_test:
     cmp r1, r2
     bne bss_fill_loop
+
+#endif
 
 platform_entry: // symbol for stack traces
 #if PICO_CRT0_NEAR_CALLS && !PICO_COPY_TO_RAM
@@ -617,7 +636,7 @@ platform_entry: // symbol for stack traces
     b 1b
 
 
-#if !PICO_CRT0_NO_DATA_COPY
+#if CRT0_USE_DATA_CPY_TABLE
 #if PICO_NO_FLASH
 data_cpy:
     // skip copies with same source and destination
@@ -649,6 +668,7 @@ data_cpy_table:
 .word BOOTRAM_BASE + 256
 #endif
 
+#ifndef __IASMARM__
 #if PICO_COPY_TO_RAM
 .word __ram_text_source__
 .word __ram_text_start__
@@ -670,6 +690,7 @@ data_cpy_table:
 .word __xip_ram_source__
 .word __xip_ram_start__
 .word __xip_ram_end__
+#endif
 #endif
 
 .word 0 // null terminator
