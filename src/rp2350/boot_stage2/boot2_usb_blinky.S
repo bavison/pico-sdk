@@ -25,6 +25,17 @@ pico_default_asm_setup
 
 .section .text
 
+#ifdef __IASMARM__
+ // Place in .boot2 section; kept only if crt0 references it (PICO_EMBED_XIP_SETUP)
+ section `.boot2`:CODE:NOROOT(2)
+ // Equivalent of the label pad_checksum generates in GCC builds. crt0 copies
+ // from here, so it must be the plain start address, not a Thumb function symbol
+ public __boot2_entry_point
+ data
+__boot2_entry_point:
+ thumb
+#endif
+
 // On RP2350 boot stage2 is always called as a regular function, and should return normally
 regular_func _stage2_boot
     movs r7, #0x14               // Pointer to _well_known pointer table in ROM
