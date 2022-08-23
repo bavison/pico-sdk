@@ -211,8 +211,9 @@ if (EXISTS ${PICO_CYW43_DRIVER_PATH}/${CYW43_DRIVER_TEST_FILE})
         # CYW43 firmware blob
         add_custom_target(${TARGET}_firmware_blob DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/firmware_blob.S)
         add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/firmware_blob.S
+                MAIN_DEPENDENCY ${PICO_CYW43_DRIVER_PATH}/firmware/wb43439A0_7_95_49_00_combined.h
                 COMMAND ${Python3_EXECUTABLE} ${PICO_CYW43_DRIVER_CURRENT_PATH}/cyw43_firmware.py ${PICO_CYW43_DRIVER_PATH}/firmware/wb43439A0_7_95_49_00_combined.h ${CMAKE_CURRENT_BINARY_DIR}/firmware_blob.S
-                DEPENDS ${PICO_CYW43_DRIVER_CURRENT_PATH}/cyw43_firmware.py ${PICO_CYW43_DRIVER_PATH}/firmware/wb43439A0_7_95_49_00_combined.h
+                DEPENDS ${PICO_CYW43_DRIVER_CURRENT_PATH}/cyw43_firmware.py
                 )
 
         # Create UF2s for regular and TBYB firmwares
@@ -223,6 +224,10 @@ if (EXISTS ${PICO_CYW43_DRIVER_PATH}/${CYW43_DRIVER_TEST_FILE})
 
         add_dependencies(${TARGET}_wifi_firmware ${TARGET}_firmware_blob)
         add_dependencies(${TARGET}_wifi_firmware_tbyb ${TARGET}_firmware_blob)
+        if ("${CMAKE_GENERATOR}" STREQUAL "IAR Embedded Workbench for Arm")
+            target_sources(${TARGET}_wifi_firmware PRIVATE ${PICO_CYW43_DRIVER_PATH}/firmware/wb43439A0_7_95_49_00_combined.h)
+            target_sources(${TARGET}_wifi_firmware_tbyb PRIVATE ${PICO_CYW43_DRIVER_PATH}/firmware/wb43439A0_7_95_49_00_combined.h)
+        endif()
 
         target_include_directories(${TARGET}_wifi_firmware PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
         target_include_directories(${TARGET}_wifi_firmware_tbyb PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
