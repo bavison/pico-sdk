@@ -20,6 +20,27 @@
 extern "C" {
 #endif
 
+#ifdef PICO_C_COMPILER_IS_IAR
+// We use an inline definition to avoid libc dependency.
+static inline void *__builtin_memset(void *dest, int c, size_t count) {
+    unsigned char *d = (unsigned char *) dest;
+    while (count--)
+        *d++ = (unsigned char) c;
+    return dest;
+}
+#if __VER__ < 9060003
+static inline int __builtin_memcmp(const void *lhs, const void *rhs, size_t count) {
+    const unsigned char *p1 = (const unsigned char *) lhs;
+    const unsigned char *p2 = (const unsigned char *) rhs;
+    for (; count--; ++p1, ++p2) {
+        if (*p1 != *p2)
+            return *p1 - *p2;
+    }
+    return 0;
+}
+#endif
+#endif
+
 /*! \brief Base type for a fixed-size bitset
  *  \ingroup fixed_bitset
  *
