@@ -1,0 +1,21 @@
+set(CMAKE_SYSTEM_PROCESSOR cortex-m0plus)
+
+# Specify variables required to configure the EWARM IDE
+set(CMAKE_IAR_CHIP_SELECT               "RaspberryPi RP2040")
+set(CMAKE_IAR_CORE                      "35")
+set(CMAKE_IAR_FPU                       "0")
+set(CMAKE_IAR_FPU_NR_REGS               "0")
+set(CMAKE_IAR_DSP_EXTENSION             "0")
+set(CMAKE_IAR_TRUSTZONE                 "0")
+set(CMAKE_IAR_TRUSTZONE_MODES           "0")
+set(CMAKE_IAR_ILINK_KEEP_SYMBOLS        "$<IF:$<STREQUAL:$<TARGET_PROPERTY:PICO_TARGET_BINARY_TYPE>,no_flash>,,__checksum>")
+set(CMAKE_IAR_DO_FILL                   "$<IF:$<STREQUAL:$<TARGET_PROPERTY:PICO_TARGET_BINARY_TYPE>,no_flash>,,1>")
+set(CMAKE_IAR_FILLER_START              "$<IF:$<STREQUAL:$<TARGET_PROPERTY:PICO_TARGET_BINARY_TYPE>,no_flash>,,0x10000000>")
+set(CMAKE_IAR_FILLER_END                "$<IF:$<STREQUAL:$<TARGET_PROPERTY:PICO_TARGET_BINARY_TYPE>,no_flash>,,0x100000fb>")
+set(CMAKE_IAR_CRC_SIZE                  "$<IF:$<STREQUAL:$<TARGET_PROPERTY:PICO_TARGET_BINARY_TYPE>,no_flash>,,2>")
+set(CMAKE_IAR_CRC_INITIAL_VALUE         "$<IF:$<STREQUAL:$<TARGET_PROPERTY:PICO_TARGET_BINARY_TYPE>,no_flash>,,0xffffffff>")
+set(CMAKE_IAR_DO_CRC                    "$<IF:$<STREQUAL:$<TARGET_PROPERTY:PICO_TARGET_BINARY_TYPE>,no_flash>,,1>")
+set(CMAKE_IAR_ILINK_CRC_USE_AS_INPUT    "$<IF:$<STREQUAL:$<TARGET_PROPERTY:PICO_TARGET_BINARY_TYPE>,no_flash>,,0>")
+set(CMAKE_IAR_CRC_ALGORITHM             "$<IF:$<STREQUAL:$<TARGET_PROPERTY:PICO_TARGET_BINARY_TYPE>,no_flash>,,2>")
+
+include(${CMAKE_CURRENT_LIST_DIR}/util/pico_arm_iar_common.cmake)

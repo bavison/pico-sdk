@@ -33,6 +33,14 @@ endmacro()
 # Everything below is an optimization that uses a test compile of __thread variable into a static library
 # and looks at what symbols it pulls in, which allows us to identify the actual TLS type on Arm
 function(pico_detect_tls_type OUTPUT_VAR)
+    if("${CMAKE_GENERATOR}" STREQUAL "IAR Embedded Workbench for Arm")
+        # try_compile() isn't supported and we don't have access to nm either.
+        # But IAR's behaviour is known anyway; it uses __aeabi_read_tp and
+        # requires _Thread_local rather than __thread.
+        set(${OUTPUT_VAR} "arm-aeabi" PARENT_SCOPE)
+        return()
+    endif()
+
     include(CheckCSourceCompiles)
 
     # 1. Try to compile a snippet using TLS

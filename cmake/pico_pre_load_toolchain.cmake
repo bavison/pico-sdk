@@ -21,6 +21,11 @@ if (CMAKE_BUILD_TYPE STREQUAL "Default")
     error("Default build type is NOT supported")
 endif()
 
+# IAR Embedded Workbench is a multi-config generator, so ensure CMAKE_CONFIGURATION_TYPES is set
+if(NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_CONFIGURATION_TYPES "Debug;Release;MinSizeRel;RelWithDebInfo")
+endif()
+
 if (NOT (DEFINED PICO_COMPILER OR DEFINED CMAKE_TOOLCHAIN_FILE))
     if (PICO_TOOLCHAIN_PATH)
         if (PICO_DEFAULT_GCC_COMPILER)
