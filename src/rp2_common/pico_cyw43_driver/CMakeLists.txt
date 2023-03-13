@@ -238,8 +238,8 @@ if (EXISTS ${PICO_CYW43_DRIVER_PATH}/${CYW43_DRIVER_TEST_FILE})
         target_link_options(${TARGET}_wifi_firmware PRIVATE -nostartfiles -nodefaultlibs LINKER:--script=${PICO_CYW43_DRIVER_CURRENT_PATH}/wifi_firmware.ld)
         target_link_options(${TARGET}_wifi_firmware_tbyb PRIVATE -nostartfiles -nodefaultlibs LINKER:--script=${PICO_CYW43_DRIVER_CURRENT_PATH}/wifi_firmware.ld)
 
-        target_link_libraries(${TARGET}_wifi_firmware boot_picobin_headers)
-        target_link_libraries(${TARGET}_wifi_firmware_tbyb boot_picobin_headers)
+        target_link_libraries(${TARGET}_wifi_firmware boot_picobin_headers pico_base_headers)
+        target_link_libraries(${TARGET}_wifi_firmware_tbyb boot_picobin_headers pico_base_headers)
 
         get_target_property(hasSigfile ${TARGET} PICOTOOL_SIGFILE)
         if (hasSigfile)

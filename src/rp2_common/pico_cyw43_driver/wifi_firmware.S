@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include "pico/asm_helper.S"
 #include "boot/picobin.h"
             
 #if PICO_CRT0_IMAGE_TYPE_TBYB
