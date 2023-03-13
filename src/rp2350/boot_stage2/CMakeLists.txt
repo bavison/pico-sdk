@@ -1,5 +1,5 @@
 # PICO_CMAKE_CONFIG: PICO_DEFAULT_BOOT_STAGE2_FILE, Default boot stage 2 file to use unless overridden by pico_set_boot_stage2 on the TARGET; this setting is useful when explicitly setting the default build from a per board CMake file, type=string, group=build
-# PICO_CMAKE_CONFIG: PICO_DEFAULT_BOOT_STAGE2, Simpler alternative to specifying PICO_DEFAULT_BOOT_STAGE2_FILE where the latter is set to src/rp2_common/boot_stage2/{PICO_DEFAULT_BOOT_STAGE2}.S, type=string, default=compile_time_choice, group=build
+# PICO_CMAKE_CONFIG: PICO_DEFAULT_BOOT_STAGE2, Simpler alternative to specifying PICO_DEFAULT_BOOT_STAGE2_FILE where the latter is set to src/rp2350/boot_stage2/{PICO_DEFAULT_BOOT_STAGE2}.S, type=string, default=compile_time_choice, group=build
 
 if (DEFINED ENV{PICO_DEFAULT_BOOT_STAGE2_FILE})
     set(PICO_DEFAULT_BOOT_STAGE2_FILE $ENV{PICO_DEFAULT_BOOT_STAGE2_FILE})
@@ -41,6 +41,31 @@ target_include_directories(boot_stage2_headers SYSTEM INTERFACE ${CMAKE_CURRENT_
 # \param\ NAME The name of the boot stage 2 target
 # \param\ SOURCES The source files to link into the boot stage 2
 function(pico_define_boot_stage2 NAME SOURCES)
+    list(GET SOURCES 0 FIRST_SOURCE)
+    get_filename_component(BOOT_STAGE2_BI_NAME ${FIRST_SOURCE} NAME_WE)
+
+    if ("${CMAKE_GENERATOR}" STREQUAL "IAR Embedded Workbench for Arm")
+        # The IDE can't build boot stage 2 as a separate image, but it doesn't
+        # need to: unlike RP2040, RP2350 needs no padding or checksum. So
+        # ${NAME}_library just compiles the sources into each executable that
+        # uses it, where they land in the .boot2 section as usual. On RP2350,
+        # boot stage 2 is only used with PICO_EMBED_XIP_SETUP, when crt0 runs
+        # it from a copy in RAM, so it must be position-independent, as all
+        # the SDK's are.
+        add_library(${NAME}_library INTERFACE)
+        target_sources(${NAME}_library INTERFACE ${SOURCES})
+        # boot2_helpers include dir
+        target_include_directories(${NAME}_library INTERFACE ${PICO_BOOT_STAGE2_DIR}/asminclude)
+        target_link_libraries(${NAME}_library INTERFACE hardware_regs boot_stage2_headers)
+
+        # we only set the PICO_BUILD_STAGE2_NAME if it isn't 'compile_time_choice'
+        if (NOT BOOT_STAGE2_BI_NAME STREQUAL PICO_BOOT_STAGE2_COMPILE_TIME_CHOICE_NAME)
+            target_compile_definitions(${NAME}_library INTERFACE
+                    -DPICO_BUILD_BOOT_STAGE2_NAME="${BOOT_STAGE2_BI_NAME}")
+        endif()
+        return()
+    endif()
+
     add_executable(${NAME}
             ${SOURCES}
     )
@@ -79,9 +104,6 @@ function(pico_define_boot_stage2 NAME SOURCES)
     add_library(${NAME}_library OBJECT ${PADDED_CHECKSUMMED_ASM})
     target_link_libraries(${NAME}_library INTERFACE "$<TARGET_OBJECTS:${NAME}_library>")
     target_link_libraries(${NAME}_library INTERFACE boot_stage2_headers)
-
-    list(GET SOURCES 0 FIRST_SOURCE)
-    get_filename_component(BOOT_STAGE2_BI_NAME ${FIRST_SOURCE} NAME_WE)
 
     # we only set the PICO_BUILD_STAGE2_NAME if it isn't 'compile_time_choice'
     if (NOT BOOT_STAGE2_BI_NAME STREQUAL PICO_BOOT_STAGE2_COMPILE_TIME_CHOICE_NAME)
