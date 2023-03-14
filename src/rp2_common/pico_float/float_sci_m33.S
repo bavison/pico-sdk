@@ -28,6 +28,7 @@ float_section WRAPPER_FUNC_NAME(\func)
 .extern exptab1
 .extern exptab2
 .extern trigtab
+.extern __aeabi_fdiv
 
 @ load a 32-bit constant n into register rx
 .macro movlong rx,n
