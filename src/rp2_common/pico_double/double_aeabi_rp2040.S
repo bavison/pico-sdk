@@ -156,8 +156,10 @@ regular_func __check_nan_d2
     str r3, [sp, #4]
     pop {r3, pc}
 #if PICO_DOUBLE_SUPPORT_ROM_V1 && PICO_RP2040_B0_SUPPORTED
+    data_in_code_area
 .byte \SF_TABLE_OFFSET, 0xdf
 .word \shim
+    code_in_code_area
 #endif
 .endm
 
@@ -961,6 +963,7 @@ umul32:
 
 .ltorg
 .align 2
+    data_in_code_area
 // the bits of 1/(2*pi) after two zero words, which are read for |x| < 2^52
 inv_2pi_words:
 .word 0, 0

@@ -137,8 +137,10 @@ regular_func __check_nan_f2
 #endif
     bx r3
 #if PICO_FLOAT_SUPPORT_ROM_V1 && PICO_RP2040_B0_SUPPORTED
+    data_in_code_area
 .byte \SF_TABLE_OFFSET, 0xdf
 .word \shim
+    code_in_code_area
 #endif
 .endm
 
@@ -798,6 +800,7 @@ float_reduce_2pi:
     bx lr
 
 .ltorg
+    data_in_code_area
 // the bits of 1/(2*pi) after two zero bytes, which are read for exponents below 2^23
 inv_2pi_bytes:
 .byte 0x00, 0x00, 0x28, 0xbe, 0x60, 0xdb, 0x93, 0x91, 0x05
