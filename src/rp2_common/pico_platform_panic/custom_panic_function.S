@@ -9,6 +9,9 @@
 #ifdef PICO_PANIC_FUNCTION
 
 #define PICO_PANIC_FUNCTION_IS_EMPTY (__CONCAT(PICO_PANIC_FUNCTION, 1))
+
+ .extern PICO_PANIC_FUNCTION
+
 .text
 // Use a forwarding method here as it is a little simpler than renaming the symbol as it is used from assembler
 .weak panic // also allow override

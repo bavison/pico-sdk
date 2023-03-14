@@ -8,6 +8,8 @@
 #include "pico/bootrom/sf_table.h"
 #include "pico/float.h"
 
+ .extern panic
+
 pico_default_asm_setup
 
 wrapper_func __aeabi_fadd
