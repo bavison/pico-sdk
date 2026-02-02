@@ -67,7 +67,11 @@ bool multicore_fifo_pop_timeout_us(uint64_t timeout_us, uint32_t *out) {
 
 #if PICO_CORE1_STACK_SIZE > 0
 // Default stack for core1 ... if multicore_launch_core1 is not included then .stack1 section will be garbage collected
+#if PICO_C_COMPILER_IS_IAR && __VER__ >= 9070001
+static uint32_t __attribute__((section(".stack1"), noinit)) core1_stack[PICO_CORE1_STACK_SIZE / sizeof(uint32_t)];
+#else
 static uint32_t __attribute__((section(".stack1"))) core1_stack[PICO_CORE1_STACK_SIZE / sizeof(uint32_t)];
+#endif
 #endif
 
 static void __attribute__ ((naked)) core1_trampoline(void) {
