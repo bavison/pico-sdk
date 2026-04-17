@@ -7,6 +7,9 @@
 #include "pico/aon_timer.h"
 #include "hardware/irq.h"
 #include "hardware/sync.h"
+#if !PICO_C_COMPILER_IS_ARMCLANG && !PICO_C_COMPILER_IS_IAR
+#include <sys/time.h>   // for gettimeofday()
+#endif
 
 static aon_timer_alarm_handler_t aon_timer_alarm_handler;
 
