@@ -141,7 +141,6 @@
 // ----------------------------------------------------------------------------
 
 pico_default_asm_setup
-.section .text
 
 #ifdef __IASMARM__
  // Place in .boot2 section; kept only if crt0 references it (PICO_EMBED_XIP_SETUP)
