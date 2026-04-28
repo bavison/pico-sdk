@@ -75,8 +75,6 @@ pico_default_asm_setup
 
 .org 0
 
-.section .text
-
 #ifdef __IASMARM__
  // Place in .boot2 section; kept only if crt0 references it (PICO_EMBED_XIP_SETUP)
  section `.boot2`:CODE:NOROOT(2)
