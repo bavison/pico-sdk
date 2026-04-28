@@ -549,7 +549,7 @@ double_section fma_fast
 1:
  push {lr}              // 16-bit instruction
  bl __dcp_save_state    // 32-bit instruction
- b 1f                   // 16-bit instruction
+ b fma_fast_saved       // 16-bit instruction
 
 regular_func fma_fast
 regular_func mla
@@ -561,7 +561,7 @@ regular_func mla
  mov r12,sp                  @ save the SP
  PCMP apsr_nzcv              @ test the engaged flag
  bmi 1b
-1:
+fma_fast_saved:
  push {r4,r5,r14}
  dcp_dmul_m r0,r1,r0,r1,r2,r3,r0,r1,r2,r3,r4,r5,r14
  ldrd r2,r3,[r12,#0]        @ fetch a using original SP
@@ -576,7 +576,7 @@ regular_func mla
  vmov r2,r3,d1
  PCMP apsr_nzcv              @ test the engaged flag
  bmi 1b
-1:
+fma_fast_saved:
  push {r4,r5,r14}
  dcp_dmul_m r0,r1,r0,r1,r2,r3,r0,r1,r2,r3,r4,r5,r14
  vmov r2,r3,d2

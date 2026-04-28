@@ -54,7 +54,7 @@ irq_handler_chain_slots:
 .endif
     // next is the 8 bit unsigned priority
     .byte 0x00
-1:
+
     // and finally the handler function pointer for Arm:
 #ifndef __riscv
     .word 0x0000000

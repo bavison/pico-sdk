@@ -226,7 +226,7 @@ wrapper_func logf
  cmp r0,#0x7f800000          @ catch Inf, NaN, -ve
  bhs 1f
  asrs r1,r0,#23              @ get exponent; C from here is preserved...
- beq 2f                      @ ±0?
+ beq logf_zero_subnormal_or_negative @ +0 or +subnormal?
  mov r2,#1
  bfi r0,r2,#23,#9            @ fix implied 1
  it cc                       @ 50% ... to here...
@@ -271,7 +271,7 @@ wrapper_func logf
 #if PICO_FLOAT_PROPAGATE_NANS
  bgt 3f                      @ +NaN?
  beq 10f                     @ +Inf?
-2:
+logf_zero_subnormal_or_negative:
  cmp r0,#0x80800000          @ -0?
  blo 11f
  cmp r0,#0xff800000          @ -NaN/-Inf?
@@ -287,7 +287,7 @@ wrapper_func logf
 11:
 #else
  bge 10f                     @ +Inf/NaN: return it
-2:
+logf_zero_subnormal_or_negative:
 #endif
  movlong r0,0xff800000       @ -Inf for ±0 and, without NaN propagation, all negatives
 #if defined(__ARM_PCS_VFP)
