@@ -139,7 +139,7 @@ static void run_test(bool use_dma) {
     hard_assert(rc == PICO_OK);
 
     // Check hardware is claimed
-    pico_sha256_state_t duff = {0};
+    pico_sha256_state_t duff = { (enum sha256_endianness) 0 };
     rc = pico_sha256_try_start(&duff, SHA256_BIG_ENDIAN, use_dma);
     hard_assert(rc == PICO_ERROR_RESOURCE_IN_USE);
     rc = pico_sha256_start_blocking_until(&duff, SHA256_BIG_ENDIAN, use_dma, make_timeout_time_ms(100));
