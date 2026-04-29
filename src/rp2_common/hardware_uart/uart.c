@@ -30,11 +30,11 @@ short uart_char_to_line_feed[NUM_UARTS];
 
 /// \tag::uart_reset[]
 static inline void uart_reset(uart_inst_t *uart) {
-    reset_block_num(uart_get_reset_num(uart));
+    reset_block_num((reset_num_t) uart_get_reset_num(uart));
 }
 
 static inline void uart_unreset(uart_inst_t *uart) {
-    unreset_block_num_wait_blocking(uart_get_reset_num(uart));
+    unreset_block_num_wait_blocking((reset_num_t) uart_get_reset_num(uart));
 }
 /// \end::uart_reset[]
 
