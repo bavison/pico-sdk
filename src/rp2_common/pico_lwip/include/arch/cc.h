@@ -84,7 +84,14 @@ void pico_lwip_custom_unlock_tcpip_core(void);
 
 #ifndef LWIP_PLATFORM_ASSERT
 #include "pico.h"
+#if PICO_C_COMPILER_IS_IAR
+// Not declared noreturn: lwIP assumes LWIP_ASSERT() may return, and code following an
+// assert would otherwise be flagged as unreachable by IAR (Pe111).
+void pico_lwip_assert_handler(const char *x);
+#define LWIP_PLATFORM_ASSERT(x) pico_lwip_assert_handler(x)
+#else
 #define LWIP_PLATFORM_ASSERT(x) panic(x)
+#endif
 #endif
 
 #ifndef LWIP_RAND

@@ -234,7 +234,7 @@ static inline bool fixed_bitset_get(const fixed_bitset_t *bitset, uint bit_index
 //    if (bit < bitset->size) {
         return bitset->words[bit_index / 32u] & (1u << (bit_index % 32u));
 //    }
-    return false;
+//    return false;
 }
 
 /*! \brief Check if two bitsets are equal
