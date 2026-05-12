@@ -458,9 +458,11 @@ int main() {
 #endif
         printf("FCOS %10.18f\n", check_close1(cosf, x));
         printf("FSIN %10.18f\n", check_close1(sinf, x));
+#if !PICO_C_COMPILER_IS_IAR
         float s, c;
         sincosf(x, &s, &c);
         printf("FSINCOS %10.18f %10.18f\n", s, c);
+#endif
         printf("FTAN %10.18f\n", check_close1(tanf, x));
         printf("FATAN2 %10.18f\n", check_close2(atan2f, x, 10.f));
         printf("FATAN2 %10.18f\n", check_close2(atan2f, 10.f, x));
@@ -472,12 +474,14 @@ int main() {
 #endif
         printf("LDEXPF %10.18f\n", check_close2(ldexpf, x, x));
         printf("FMODF %10.18f\n", check_close2(fmodf, x, 3.0f));
+#if !PICO_C_COMPILER_IS_IAR
         sincosf(x, &s, &c);
         printf("SINCOS %10.18f %10.18f\n", s, c);
         if (s != sinf(x) || c != cosf(x)) {
             printf("SINCOS mismatch %10.18f %10.18f\n", sinf(x), cosf(x));
             fail = true;
         }
+#endif
     }
 
     // large arguments against exact values (x, sin, cos, tan); the last is the closest float to a multiple
@@ -492,10 +496,17 @@ int main() {
     };
     for (uint i = 0; i < count_of(big_trig); i++) {
         volatile float vx = big_trig[i][0];
-        float x = vx, t = big_trig[i][3], s, c;
+        float x = vx, t = big_trig[i][3];
+#if !PICO_C_COMPILER_IS_IAR
+        float s, c;
         sincosf(x, &s, &c);
+#endif
         if (fabsf(sinf(x) - big_trig[i][1]) > 1e-6f || fabsf(cosf(x) - big_trig[i][2]) > 1e-6f ||
-            fabsf(tanf(x) - t) > 1e-6f * (1 + t * t) || s != sinf(x) || c != cosf(x)) {
+            fabsf(tanf(x) - t) > 1e-6f * (1 + t * t)
+#if !PICO_C_COMPILER_IS_IAR
+            || s != sinf(x) || c != cosf(x)
+#endif
+            ) {
             printf("Large argument trig error at %g: %.9g %.9g %.9g\n", x, sinf(x), cosf(x), tanf(x));
             fail = true;
         }
@@ -529,9 +540,11 @@ int main() {
         printf("TRUNCF %10.18f\n", check_nan(truncf(x)));
         printf("LDEXPF %10.18f\n", check_nan(ldexpf(x, 1)));
         printf("FMODF %10.18f\n", check_nan(fmodf(x, 3.0f)));
+#if !PICO_C_COMPILER_IS_IAR
         float s, c;
         sincosf(x, &s, &c);
         printf("FSINCOS %10.18f %10.18f\n", check_nan(s), check_nan(c));
+#endif
 
         // domain errors (volatile so the compiler can't fold the results)
         volatile float half = 0.5f, minus_one = -1.0f, two = 2.0f, minus_inf = -INFINITY, minus_nan = -NAN, minus_zero = -0.0f;

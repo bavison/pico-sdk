@@ -418,6 +418,7 @@ int main() {
         printf("LDEXP %10.18f\n", check_close2(ldexp, x, x));
         // todo come pack
     //    printf("FMOD %10.18f\n", check_close2(fmod, x, 3.0f));
+#if !PICO_C_COMPILER_IS_IAR
         double s, c;
         sincos(x, &s, &c);
         printf("SINCOS %10.18f %10.18f\n", s, c);
@@ -425,6 +426,7 @@ int main() {
             printf("SINCOS mismatch\n");
             fail = true;
         }
+#endif
     }
 
     // large arguments against exact values (x, sin, cos, tan); the last is the closest double to a multiple
@@ -439,10 +441,17 @@ int main() {
     };
     for (uint i = 0; i < count_of(big_trig); i++) {
         volatile double vx = big_trig[i][0];
-        double x = vx, t = big_trig[i][3], s, c;
+        double x = vx, t = big_trig[i][3];
+#if !PICO_C_COMPILER_IS_IAR
+        double s, c;
         sincos(x, &s, &c);
+#endif
         if (fabs(sin(x) - big_trig[i][1]) > 1e-15 || fabs(cos(x) - big_trig[i][2]) > 1e-15 ||
-            fabs(tan(x) - t) > 1e-15 * (1 + t * t) || s != sin(x) || c != cos(x)) {
+            fabs(tan(x) - t) > 1e-15 * (1 + t * t)
+#if !PICO_C_COMPILER_IS_IAR
+            || s != sin(x) || c != cos(x)
+#endif
+            ) {
             printf("Large argument trig error at %g: %.17g %.17g %.17g\n", x, sin(x), cos(x), tan(x));
             fail = true;
         }
@@ -463,9 +472,11 @@ int main() {
         printf("TRUNC %10.18f\n", check_nan(trunc(x)));
         printf("LDEXP %10.18f\n", check_nan(ldexp(x, x)));
         printf("FMOD %10.18f\n", check_nan(fmod(x, 3.0f)));
+#if !PICO_C_COMPILER_IS_IAR
         double s, c;
         sincos(x, &s, &c);
         printf("SINCOS %10.18f %10.18f\n", check_nan(s), check_nan(c));
+#endif
 
         // domain errors (volatile so the compiler can't fold the results)
         volatile double half = 0.5, minus_one = -1.0, two = 2.0, minus_inf = -INFINITY, minus_nan = -NAN, minus_zero = -0.0;
