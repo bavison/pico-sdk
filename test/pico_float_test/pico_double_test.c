@@ -22,9 +22,12 @@
 #if defined(LLVM_LIBC_COMMON_H) && !defined(__LLVM_LIBC__)
 #define __LLVM_LIBC__ 1
 #endif
+#include "pico.h"
+#if PICO_C_COMPILER_IS_GNU
 // Include sys/types.h before inttypes.h to work around issue with
 // certain versions of GCC and newlib which causes omission of PRIx64
 #include <sys/types.h>
+#endif
 #include "inttypes.h"
 
 #if defined(__LLVM_LIBC__) && defined(__llvm__)
