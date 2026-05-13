@@ -101,6 +101,24 @@
         endif()
     endfunction()
 
+    # Prevent any executable linking LIB from using the FPU, including in
+    # its own sources (so that, e.g., fmaf() calls reach our implementation
+    # rather than being inlined as VFMA). With GCC/Clang this is done with
+    # -mfloat-abi=soft. Toolchains that can't take raw compiler flags (such as
+    # the IAR Embedded Workbench generator) instead read the PICO_FPU target
+    # property, which names the floating-point ABI as for GCC's -mfloat-abi
+    # ("soft", "softfp" or "hard"); if unset, the toolchain's default (set by
+    # PICO_HARD_FLOAT_ABI) is used. It is a compatible interface property, so
+    # CMake reports an error if two libraries linked into the same executable
+    # disagree.
+    function(pico_float_set_no_fpu LIB)
+        set_target_properties(${LIB} PROPERTIES INTERFACE_PICO_FPU soft)
+        set_property(TARGET ${LIB} APPEND PROPERTY COMPATIBLE_INTERFACE_STRING PICO_FPU)
+        if (NOT PICO_C_COMPILER_IS_IAR)
+            target_compile_options(${LIB} INTERFACE -mfloat-abi=soft)
+        endif()
+    endfunction()
+
     pico_add_library(pico_float_none)
     target_sources(pico_float_none INTERFACE
             ${CMAKE_CURRENT_LIST_DIR}/float_none.S
@@ -112,7 +130,7 @@
         wrap_float_functions(pico_float_none) # we wrap all functions
         if (NOT PICO_RISCV)
             # be explicit that there should be no floating point instructions
-            target_compile_options(pico_float_none INTERFACE -msoft-float)
+            pico_float_set_no_fpu(pico_float_none)
         endif()
     endif()
     pico_add_library(pico_float_pico)
@@ -139,7 +157,7 @@
 
             # NOTE the main reason for using pico_float_pico_dcp is presumably that you
             # don't want to use VFP at all, so turn off compiler support, otherwise, it will inline usages
-            target_compile_options(pico_float_pico_dcp INTERFACE -msoft-float)
+            pico_float_set_no_fpu(pico_float_pico_dcp)
 
             wrap_float_functions(pico_float_pico_dcp
                     # we wrap all functions as we don't want to use VFP (or compiler versions) at all

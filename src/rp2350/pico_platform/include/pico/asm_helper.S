@@ -100,7 +100,14 @@ __pre_init_with_offset func, 0, priority_string1
 
 pico_default_asm_setup          macro
                                 section         `.text`:CODE:NOROOT(2)
+// Mark the module with the floating-point calling convention in use, as
+// the GNU assembler does from -mfloat-abi (__ARM_PCS_VFP is passed on the
+// command line, as the IAR assembler has no equivalent of --aapcs)
+#if defined(__ARM_PCS_VFP)
                                 aapcs           vfp, interwork
+#else
+                                aapcs           base, interwork
+#endif
                                 preserve8
                                 require8
                                 thumb
