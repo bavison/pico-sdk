@@ -237,6 +237,13 @@ __force_inline static void __compiler_memory_barrier(void) {
 #error Unsupported toolchain
 #endif
 
+#ifndef __CONCAT1
+#define __CONCAT1(a, b) a ## b
+#endif
+#ifndef __CONCAT
+#define __CONCAT(a, b)  __CONCAT1(a, b)
+#endif
+
 #if defined(__IASMARM__) || defined(PICO_USE_ARM_LINK)
 #define WRAPPER_FUNC_NAME(x) $Sub$$##x
 #else
