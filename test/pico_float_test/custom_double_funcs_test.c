@@ -157,11 +157,11 @@ int test() {
 
     printf("ufix2double_N\n");
     test_checkd(ufix2double_8(128), 0.5, "ufix2double_8_1");
-    test_checkd(ufix2double_8(-128), 16777215.5, "ufix2double_8_2");
+    test_checkd(ufix2double_8((uint32_t) -128), 16777215.5, "ufix2double_8_2");
     test_checkd(ufix2double_16(8192), 0.125, "ufix2double_16_1");
-    test_checkd(ufix2double_16(-8192), 65535.875, "ufix2double_16_2");
+    test_checkd(ufix2double_16((uint32_t) -8192), 65535.875, "ufix2double_16_2");
     test_checkd(ufix2double_24(3<<23), 1.5, "ufix2double_24_1");
-    test_checkd(ufix2double_24(-(3<<23)), 254.5, "ufix2double_24_2");
+    test_checkd(ufix2double_24((uint32_t) -(3<<23)), 254.5, "ufix2double_24_2");
 #endif
 
 #if PICO_DOUBLE_HAS_FIX64_TO_DOUBLE_CONVERSIONS
