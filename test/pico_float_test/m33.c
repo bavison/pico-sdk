@@ -39,6 +39,7 @@ extern ui64 sqrt_fast(ui64);
 #define m33cf_dsqrt_fast sqrt_fast
 #endif
 
+#if 0
 static void checkf(ui32 r,ui32 t) {
     static int n=0;
     if(r!=t) {
@@ -47,6 +48,7 @@ static void checkf(ui32 r,ui32 t) {
     }
     n++;
 }
+#endif
 
 static void checkd(ui64 r,ui64 t) {
     static int n=0;
