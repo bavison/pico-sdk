@@ -371,9 +371,9 @@ float REAL_FUNC(fmodf)(float, float);
 #define check1_vfp_unwrapped(func,p0) ({ typeof(p0) r = func(p0), r2 = func(p0); test_assert(r == r2); r; })
 #define check2_vfp_unwrapped(func,p0,p1) ({ typeof(p0) r = func(p0,p1), r2 = func(p0,p1); test_assert(r == r2); r; })
 #endif
-#define check_close1(func,p0) ({ typeof(p0) r = func(p0), r2 = XREAL_FUNC(func)(p0); if (isnan(p0)) assert_nan(r); else assert_close(r, r2); r; })
-#define check_close2(func,p0,p1) ({ typeof(p0) r = func(p0,p1), r2 = XREAL_FUNC(func)(p0,p1); if (isnan(p0) || isnan(p1)) assert_nan(r); else assert_close(r, r2); r; })
-#define check_close3_fma(func,p0,p1,p2) ({ typeof(p0) r = func(p0,p1,p2), r2 = XREAL_FUNC(func)(p0,p1,p2); if (isnan(p0) || isnan(p1) || isnan(p2)) assert_nan(r); else assert_close_fma(r, r2); r; })
+#define check_close1(func,p0) ({ typeof(p0) r = func(p0), r2 = XREAL_FUNC(func)(p0); if (isnan((float) (p0))) assert_nan(r); else assert_close(r, r2); r; })
+#define check_close2(func,p0,p1) ({ typeof(p0) r = func(p0,p1), r2 = XREAL_FUNC(func)(p0,p1); if (isnan((float) (p0)) || isnan((float) (p1))) assert_nan(r); else assert_close(r, r2); r; })
+#define check_close3_fma(func,p0,p1,p2) ({ typeof(p0) r = func(p0,p1,p2), r2 = XREAL_FUNC(func)(p0,p1,p2); if (isnan((float) (p0)) || isnan((float) (p1)) || isnan((float) (p2))) assert_nan(r); else assert_close_fma(r, r2); r; })
 #else
 #define check1(func,p0) func(p0)
 #define check1_vfp_unwrapped(func,p0) func(p0)
@@ -472,7 +472,7 @@ int main() {
 #if !(__clang__ && __PICOLIBC__) // seems to be a buf with wrapping the extern inline trunc
         printf("TRUNCF %10.18f\n", check1(truncf, x));
 #endif
-        printf("LDEXPF %10.18f\n", check_close2(ldexpf, x, x));
+        printf("LDEXPF %10.18f\n", check_close2(ldexpf, x, (int) x));
         printf("FMODF %10.18f\n", check_close2(fmodf, x, 3.0f));
 #if !PICO_C_COMPILER_IS_IAR
         sincosf(x, &s, &c);

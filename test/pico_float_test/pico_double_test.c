@@ -357,9 +357,9 @@ double REAL_FUNC(fma)(double, double, double);
 #define assert_close(a, b) test_assert((isinf(a) && isinf(b) && ((a) < 0) == ((b) < 0)) || fabs((a) - (b)) <= allowed_range(a) || ({ printf("  error: %f != %f\n", a, b); 0; }))
 #define check1(func,p0) ({ __typeof__(func(p0)) r = func(p0), r2 = XREAL_FUNC(func)(p0); test_assert(r == r2); r; })
 #define check2(func,p0,p1) ({ __typeof__(func(p0,p1)) r = func(p0,p1), r2 = XREAL_FUNC(func)(p0,p1); test_assert(r == r2); r; })
-#define check_close1(func,p0) ({ typeof(p0) r = func(p0), r2 = XREAL_FUNC(func)(p0); if (isnan(p0)) assert_nan(r); else assert_close(r, r2); r; })
-#define check_close2(func,p0,p1) ({ typeof(p0) r = func(p0,p1), r2 = XREAL_FUNC(func)(p0,p1); if (isnan(p0) || isnan(p1)) assert_nan(r); else assert_close(r, r2); r; })
-#define check_close3(func,p0,p1,p2) ({ typeof(p0) r = func(p0,p1,p2), r2 = XREAL_FUNC(func)(p0,p1,p2); if (isnan(p0) || isnan(p1) || isnan(p2)) assert_nan(r); else assert_close(r, r2); r; })
+#define check_close1(func,p0) ({ typeof(p0) r = func(p0), r2 = XREAL_FUNC(func)(p0); if (isnan((double) (p0))) assert_nan(r); else assert_close(r, r2); r; })
+#define check_close2(func,p0,p1) ({ typeof(p0) r = func(p0,p1), r2 = XREAL_FUNC(func)(p0,p1); if (isnan((double) (p0)) || isnan((double) (p1))) assert_nan(r); else assert_close(r, r2); r; })
+#define check_close3(func,p0,p1,p2) ({ typeof(p0) r = func(p0,p1,p2), r2 = XREAL_FUNC(func)(p0,p1,p2); if (isnan((double) (p0)) || isnan((double) (p1)) || isnan((double) (p2))) assert_nan(r); else assert_close(r, r2); r; })
 #else
 #define check1(func,p0) func(p0)
 #define check2(func,p0,p1) func(p0,p1)
@@ -418,7 +418,7 @@ int main() {
 #else
         printf("TRUNC %10.18f\n", check_close1(trunc, x));
 #endif
-        printf("LDEXP %10.18f\n", check_close2(ldexp, x, x));
+        printf("LDEXP %10.18f\n", check_close2(ldexp, x, (int) x));
         // todo come pack
     //    printf("FMOD %10.18f\n", check_close2(fmod, x, 3.0f));
 #if !PICO_C_COMPILER_IS_IAR
@@ -473,7 +473,7 @@ int main() {
         printf("LN %10.18g\n", check_close1(log, x));
         printf("POW %10.18f\n", check_nan(pow(x, x)));
         printf("TRUNC %10.18f\n", check_nan(trunc(x)));
-        printf("LDEXP %10.18f\n", check_nan(ldexp(x, x)));
+        printf("LDEXP %10.18f\n", check_nan(ldexp(x, 0)));
         printf("FMOD %10.18f\n", check_nan(fmod(x, 3.0f)));
 #if !PICO_C_COMPILER_IS_IAR
         double s, c;
