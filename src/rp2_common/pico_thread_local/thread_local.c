@@ -139,6 +139,7 @@ static __used void *_init_core_local_tls(void) {
 }
 
 #if PICO_THREAD_LOCAL_THREAD_POINTER_VIA_ARM_EABI
+IAR_Pragma("diag_suppress=Pe940") // the assembly code returns the value
 uint32_t __attribute__((naked)) __aeabi_read_tp(void) {
 #if !__ARM_ARCH_6M__
     pico_default_asm_volatile(
@@ -176,6 +177,7 @@ uint32_t __attribute__((naked)) __aeabi_read_tp(void) {
     );
 #endif
 }
+IAR_Pragma("diag_default=Pe940")
 #endif
 #endif
 
