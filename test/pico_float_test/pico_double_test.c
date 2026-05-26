@@ -357,9 +357,9 @@ double REAL_FUNC(fma)(double, double, double);
 #define assert_close(a, b) test_assert((isinf(a) && isinf(b) && ((a) < 0) == ((b) < 0)) || fabs((a) - (b)) <= allowed_range(a) || ({ printf("  error: %f != %f\n", a, b); 0; }))
 #define check1(func,p0) ({ __typeof__(func(p0)) r = func(p0), r2 = XREAL_FUNC(func)(p0); test_assert(r == r2); r; })
 #define check2(func,p0,p1) ({ __typeof__(func(p0,p1)) r = func(p0,p1), r2 = XREAL_FUNC(func)(p0,p1); test_assert(r == r2); r; })
-#define check_close1(func,p0) ({ typeof(p0) r = func(p0), r2 = XREAL_FUNC(func)(p0); if (isnan((double) (p0))) assert_nan(r); else assert_close(r, r2); r; })
-#define check_close2(func,p0,p1) ({ typeof(p0) r = func(p0,p1), r2 = XREAL_FUNC(func)(p0,p1); if (isnan((double) (p0)) || isnan((double) (p1))) assert_nan(r); else assert_close(r, r2); r; })
-#define check_close3(func,p0,p1,p2) ({ typeof(p0) r = func(p0,p1,p2), r2 = XREAL_FUNC(func)(p0,p1,p2); if (isnan((double) (p0)) || isnan((double) (p1)) || isnan((double) (p2))) assert_nan(r); else assert_close(r, r2); r; })
+#define check_close1(func,p0) ({ __typeof__(func(p0)) r = func(p0), r2 = XREAL_FUNC(func)(p0); if (isnan((double) (p0))) assert_nan(r); else assert_close(r, r2); r; })
+#define check_close2(func,p0,p1) ({ __typeof__(func(p0,p1)) r = func(p0,p1), r2 = XREAL_FUNC(func)(p0,p1); if (isnan((double) (p0)) || isnan((double) (p1))) assert_nan(r); else assert_close(r, r2); r; })
+#define check_close3(func,p0,p1,p2) ({ __typeof__(func(p0,p1,p2)) r = func(p0,p1,p2), r2 = XREAL_FUNC(func)(p0,p1,p2); if (isnan((double) (p0)) || isnan((double) (p1)) || isnan((double) (p2))) assert_nan(r); else assert_close(r, r2); r; })
 #else
 #define check1(func,p0) func(p0)
 #define check2(func,p0,p1) func(p0,p1)
