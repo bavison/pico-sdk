@@ -85,7 +85,7 @@
 // Start of 2nd Stage Boot Code
 // ----------------------------------------------------------------------------
 
-pico_default_asm_setup
+ pico_default_asm_setup
 
 #ifdef __IASMARM__
  // Place in .boot2 section; kept only if crt0 references it (PICO_EMBED_XIP_SETUP)
@@ -99,7 +99,7 @@ __boot2_entry_point:
 #endif
 
 // On RP2350 boot stage2 is always called as a regular function, and should return normally
-regular_func _stage2_boot
+ regular_func _stage2_boot
 #ifdef __riscv
     mv t0, ra
     li a3, XIP_QMI_BASE
@@ -124,7 +124,11 @@ regular_func _stage2_boot
 #include "boot2_helpers/exit_from_boot2.S"
 
 #ifndef __riscv
-.global literals
+ public literals
 literals:
-.ltorg
+ ltorg
+#endif
+
+#ifdef PICO_BUILD_BOOT_STAGE2_NAME
+ end
 #endif

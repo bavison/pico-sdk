@@ -4,9 +4,9 @@
 
  pico_default_asm_setup
 
- .extern __aeabi_dadd
- .extern __aeabi_dsub
- .extern __aeabi_dmul
+ extern __aeabi_dadd
+ extern __aeabi_dsub
+ extern __aeabi_dmul
 
  regular_func m33cf_dadd
         b       __aeabi_dadd
@@ -16,3 +16,5 @@
 
  regular_func m33cf_dmul
         b       __aeabi_dmul
+
+ end
