@@ -8,6 +8,6 @@ SECTIONS
         __persistent_data_start__ = .;
         *(.persistent_data*)
         . = ALIGN(4);
+        PROVIDE(__persistent_data_end__ = .);
     } > RAM
-    PROVIDE(__persistent_data_end__ = .);
 }
