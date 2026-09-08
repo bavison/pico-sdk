@@ -42,6 +42,7 @@ INCLUDE "memmap_copy_to_ram.incl"
  *         ├── section_generated_post_scratch.incl       rp2_common/pico_standard_link
  *         ├── section_extra_post_scratch.incl           rp2_common/pico_standard_link
  *         ├── sections_stack.incl                       rp2_common/pico_standard_link
+ *         ├── section_init_table.incl                   rp2_common/pico_standard_link
  *         ├── section_flash_end.incl                    rp2_common/pico_standard_link
  *         ├── section_end.incl                          rp2_common/pico_standard_link
  *         ├── section_generated_post_end.incl           rp2_common/pico_standard_link
