@@ -25,6 +25,7 @@ SECTIONS
         __embedded_block_end = .;
         . = ALIGN(256);
         KEEP (*(.vectors))
+        */divider.*o(.text*)
         *(.text*)
         . = ALIGN(4);
         *(.init)
