@@ -90,7 +90,7 @@ function(pico_add_extra_outputs TARGET)
         endif()
 
         # Build ldtrans options
-        set(_ldtrans_args --format=iar)
+        set(_ldtrans_args --format=iar "--replace=section .relocated_init_array=init_array section .init_array")
 
         # The IAR runtime library has its own definition of __dso_handle
         list(APPEND _ldtrans_args --no-provide=__dso_handle)
