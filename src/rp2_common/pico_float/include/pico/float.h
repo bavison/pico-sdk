@@ -441,6 +441,7 @@ uint64_t float2ufix64(float f, int e);
         : "+t" (_u._f), "+r" (_u._i), "=r" (rc), "=r" (tmp) \
         : "i" (e) \
     ); \
+    (void) tmp; \
     rc; \
 })
 #define _float2ufix_inline(f, e) _float2ufix_z_inline((f), (e))
