@@ -149,6 +149,10 @@ if (PICO_RP2350 AND NOT PICO_RISCV)
             m33.c
     )
 
+if(CMAKE_GENERATOR STREQUAL "IAR Embedded Workbench for Arm")
+    target_sources(m33 PRIVATE m33_s.S)
+endif()
+
     target_compile_definitions(m33 PRIVATE
             PICO_USE_CRT_PRINTF=1 # want full precision output
             PICO_FLOAT_PROPAGATE_NANS=1
