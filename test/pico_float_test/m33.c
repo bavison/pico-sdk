@@ -6,6 +6,14 @@ static int rc=0;
 typedef uint32_t ui32;
 typedef uint64_t ui64;
 
+#if PICO_C_COMPILER_IS_IAR
+
+extern ui64 m33cf_dadd(ui64, ui64);
+extern ui64 m33cf_dsub(ui64, ui64);
+extern ui64 m33cf_dmul(ui64, ui64);
+
+#else
+
 extern ui64 __aeabi_dadd(ui64, ui64);
 extern ui64 __aeabi_dsub(ui64, ui64);
 extern ui64 __aeabi_dmul(ui64, ui64);
@@ -13,6 +21,8 @@ extern ui64 __aeabi_dmul(ui64, ui64);
 #define m33cf_dadd __aeabi_dadd
 #define m33cf_dsub __aeabi_dsub
 #define m33cf_dmul __aeabi_dmul
+
+#endif
 
 #if PICO_HARD_FLOAT_ABI
 extern double ddiv_fast(double, double);
