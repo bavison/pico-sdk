@@ -69,43 +69,83 @@ float make_negative_denormal_float(void) {
 
 #if LIB_PICO_FLOAT_PICO_VFP
 float __attribute__((naked)) call_int2float(int32_t i) {
-    pico_default_asm_volatile("b int2float");
+    pico_default_asm_volatile(
+    "ldr ip, =int2float\n\t"
+    "bx ip"
+    );
+    return 0;
 }
 
 float __attribute__((naked)) call_uint2float(uint32_t i) {
-    pico_default_asm_volatile("b uint2float");
+    pico_default_asm_volatile(
+    "ldr ip, =uint2float\n\t"
+    "bx ip"
+    );
+    return 0;
 }
 
 int32_t __attribute__((naked)) call_float2int_z(float f) {
-    pico_default_asm_volatile("b float2int_z");
+    pico_default_asm_volatile(
+    "ldr ip, =float2int_z\n\t"
+    "bx ip"
+    );
+    return 0;
 }
 
 uint32_t __attribute__((naked)) call_float2uint_z(float f) {
-    pico_default_asm_volatile("b float2uint_z");
+    pico_default_asm_volatile(
+    "ldr ip, =float2uint_z\n\t"
+    "bx ip"
+    );
+    return 0;
 }
 
 float __attribute__((naked)) call_fix2float(int32_t i, uint32_t n) {
-    pico_default_asm_volatile("b fix2float");
+    pico_default_asm_volatile(
+    "ldr ip, =fix2float\n\t"
+    "bx ip"
+    );
+    return 0;
 }
 
 float __attribute__((naked)) call_ufix2float(int32_t i, uint32_t n) {
-    pico_default_asm_volatile("b ufix2float");
+    pico_default_asm_volatile(
+    "ldr ip, =ufix2float\n\t"
+    "bx ip"
+    );
+    return 0;
 }
 
 int32_t __attribute__((naked)) call_float2fix(float f, uint32_t n) {
-    pico_default_asm_volatile("b float2fix");
+    pico_default_asm_volatile(
+    "ldr ip, =float2ufix\n\t"
+    "bx ip"
+    );
+    return 0;
 }
 
 uint32_t __attribute__((naked)) call_float2ufix(float f, uint32_t n) {
-    pico_default_asm_volatile("b float2ufix");
+    pico_default_asm_volatile(
+    "ldr ip, =float2ufix_z\n\t"
+    "bx ip"
+    );
+    return 0;
 }
 
 int32_t __attribute__((naked)) call_float2fix_z(float f, uint32_t n) {
-    pico_default_asm_volatile("b float2fix_z");
+    pico_default_asm_volatile(
+    "ldr ip, =float2fix_z\n\t"
+    "bx ip"
+    );
+    return 0;
 }
 
 uint32_t __attribute__((naked)) call_float2ufix_z(float f, uint32_t n) {
-    pico_default_asm_volatile("b float2ufix_z");
+    pico_default_asm_volatile(
+    "ldr ip, =float2ufix_z\n\t"
+    "bx ip"
+    );
+    return 0;
 }
 #endif
 
