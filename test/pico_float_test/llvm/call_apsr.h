@@ -31,10 +31,14 @@ union cpsr {
     uint32_t value;
 };
 
-extern __attribute__((pcs("aapcs")))
-uint32_t call_apsr_f(float a, float b, __attribute__((pcs("aapcs"))) void (*fn)(float, float));
+typedef __attribute__((pcs("aapcs"))) void call_apsr_float_fn_t(float, float);
+
+typedef __attribute__((pcs("aapcs"))) void call_apsr_double_fn_t(double, double);
 
 extern __attribute__((pcs("aapcs")))
-uint32_t call_apsr_d(double a, double b, __attribute__((pcs("aapcs"))) void (*fn)(double, double));
+uint32_t call_apsr_f(float a, float b, call_apsr_float_fn_t *fn);
+
+extern __attribute__((pcs("aapcs")))
+uint32_t call_apsr_d(double a, double b, call_apsr_double_fn_t *fn);
 
 #endif // CALL_APSR_H
