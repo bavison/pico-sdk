@@ -100,7 +100,7 @@ uint32_t __attribute__((naked)) call_float2uint_z(float f) {
     return 0;
 }
 
-float __attribute__((naked)) call_fix2float(int32_t i, uint32_t n) {
+float __attribute__((naked)) call_fix2float(int32_t i, int n) {
     pico_default_asm_volatile(
     "ldr ip, =fix2float\n\t"
     "bx ip"
@@ -108,7 +108,7 @@ float __attribute__((naked)) call_fix2float(int32_t i, uint32_t n) {
     return 0;
 }
 
-float __attribute__((naked)) call_ufix2float(int32_t i, uint32_t n) {
+float __attribute__((naked)) call_ufix2float(int32_t i, int n) {
     pico_default_asm_volatile(
     "ldr ip, =ufix2float\n\t"
     "bx ip"
@@ -116,7 +116,7 @@ float __attribute__((naked)) call_ufix2float(int32_t i, uint32_t n) {
     return 0;
 }
 
-int32_t __attribute__((naked)) call_float2fix(float f, uint32_t n) {
+int32_t __attribute__((naked)) call_float2fix(float f, int n) {
     pico_default_asm_volatile(
     "ldr ip, =float2ufix\n\t"
     "bx ip"
@@ -124,7 +124,7 @@ int32_t __attribute__((naked)) call_float2fix(float f, uint32_t n) {
     return 0;
 }
 
-uint32_t __attribute__((naked)) call_float2ufix(float f, uint32_t n) {
+uint32_t __attribute__((naked)) call_float2ufix(float f, int n) {
     pico_default_asm_volatile(
     "ldr ip, =float2ufix_z\n\t"
     "bx ip"
@@ -132,7 +132,7 @@ uint32_t __attribute__((naked)) call_float2ufix(float f, uint32_t n) {
     return 0;
 }
 
-int32_t __attribute__((naked)) call_float2fix_z(float f, uint32_t n) {
+int32_t __attribute__((naked)) call_float2fix_z(float f, int n) {
     pico_default_asm_volatile(
     "ldr ip, =float2fix_z\n\t"
     "bx ip"
@@ -140,7 +140,7 @@ int32_t __attribute__((naked)) call_float2fix_z(float f, uint32_t n) {
     return 0;
 }
 
-uint32_t __attribute__((naked)) call_float2ufix_z(float f, uint32_t n) {
+uint32_t __attribute__((naked)) call_float2ufix_z(float f, int n) {
     pico_default_asm_volatile(
     "ldr ip, =float2ufix_z\n\t"
     "bx ip"
