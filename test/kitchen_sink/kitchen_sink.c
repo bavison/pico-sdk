@@ -85,7 +85,7 @@ int main(void) {
     hard_assert(!mutex_try_enter(&mutex, NULL));
     hard_assert(recursive_mutex_try_enter(&recursive_mutex, NULL));
     hard_assert(recursive_mutex_try_enter(&recursive_mutex, NULL));
-    printf("%f\n", foox(1.3f, 2.6f));
+    printf("%f\n", (double) foox(1.3f, 2.6f));
 #ifdef EXTRA_DATA_SECTION
     extern uint32_t __extra_end_variable__;
     printf("__extra_end_variable__ = %p\n", (void *)&__extra_end_variable__);

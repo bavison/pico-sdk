@@ -53,7 +53,7 @@ int test__aeabi_cfcmpeq(float a, float b, int expected) {
     union cpsr cpsr = {.value = cpsr_value};
     if (expected != cpsr.flags.z) {
         printf("error in __aeabi_cfcmpeq(%f, %f) => Z = %08x, expected %08x\n",
-               a, b, cpsr.flags.z, expected);
+               (double) a, (double) b, cpsr.flags.z, expected);
         return failure();
     }
     return 0;
@@ -118,12 +118,12 @@ extern __attribute__((pcs("aapcs"))) void __aeabi_cfrcmple(float a, float b);
 int test_fcmple_gt(float a, float b, int expected) {
     if ((a <= b) != expected) {
         printf("error in fcmple(%f, %f) => %d, expected %d\n",
-               a, b, a <= b, expected);
+               (double) a, (double) b, a <= b, expected);
         return failure();
     }
     if ((a > b) == expected && !isnan(a) && !isnan(b)) {
         printf("error in fcmpgt(%f, %f) => %d, expected %d\n",
-               a, b, a > b, !expected);
+               (double) a, (double) b, a > b, !expected);
         return failure();
     }
     return 0;
@@ -132,12 +132,12 @@ int test_fcmple_gt(float a, float b, int expected) {
 int test_fcmplt_ge(float a, float b, int expected) {
     if ((a < b) != expected) {
         printf("error in fcmplt(%f, %f) => %d, expected %d\n",
-               a, b, a < b, expected);
+               (double) a, (double) b, a < b, expected);
         return failure();
     }
     if ((a >= b) == expected && !isnan(a) && !isnan(b)) {
         printf("error in fcmpge(%f, %f) => %d, expected %d\n",
-               a, b, a >= b, !expected);
+               (double) a, (double) b, a >= b, !expected);
         return failure();
     }
     return 0;
@@ -150,7 +150,7 @@ int test__aeabi_cfcmple(float a, float b, int expected) {
     int32_t r_cpsr_value2 = call_apsr_f(a, b, __aeabi_cfrcmple);
 
     if (cpsr_value != r_cpsr_value) {
-        printf("error: __aeabi_cfcmple(%f, %f) != __aeabi_cfrcmple(%f, %f)\n", a, b, b, a);
+        printf("error: __aeabi_cfcmple(%f, %f) != __aeabi_cfrcmple(%f, %f)\n", (double) a, (double) b, (double) b, (double) a);
         return failure();
     }
 
@@ -174,14 +174,14 @@ int test__aeabi_cfcmple(float a, float b, int expected) {
     union cpsr cpsr = {.value = cpsr_value};
     if (expected_z != cpsr.flags.z || expected_c != cpsr.flags.c) {
         printf("error in __aeabi_cfcmple(%f, %f) => (Z = %d, C = %d), expected (Z = %d, C = %d)\n",
-               a, b, cpsr.flags.z, cpsr.flags.c, expected_z, expected_c);
+               (double) a, (double) b, cpsr.flags.z, cpsr.flags.c, expected_z, expected_c);
         return failure();
     }
 
     cpsr.value = r_cpsr_value;
     if (expected_z != cpsr.flags.z || expected_c != cpsr.flags.c) {
         printf("error in __aeabi_cfrcmple(%f, %f) => (Z = %d, C = %d), expected (Z = %d, C = %d)\n",
-               a, b, cpsr.flags.z, cpsr.flags.c, expected_z, expected_c);
+               (double) a, (double) b, cpsr.flags.z, cpsr.flags.c, expected_z, expected_c);
         return failure();
     }
     return 0;
@@ -277,11 +277,11 @@ int test_cmplt_ge() {
 
 int check_fcmpun(float a, float b, bool expected, bool expect_equal) {
     if (__aeabi_fcmpun(a, b) != expected) {
-        printf("Failed fcmpun(%f, %f)\n", a, b);
+        printf("Failed fcmpun(%f, %f)\n", (double) a, (double) b);
         return failure();
     }
     if ((a == b) != expect_equal) {
-        printf("Failed equality check %f %f\n", a, b);
+        printf("Failed equality check %f %f\n", (double) a, (double) b);
         __breakpoint();
         if (b == a) {
             printf("SAS\n");
@@ -388,12 +388,12 @@ int main() {
     printf("%d\n", aa < bb);
     for(float a = -1; a <= 1; a++) {
         for(float b = -1; b <= 1; b++) {
-            printf("%f < %f ? %d\n", a, b, a < b);
+            printf("%f < %f ? %d\n", (double) a, (double) b, a < b);
         }
     }
     for(float a = -1; a <=1; a++) {
         for(float b = -1; b <= 1; b++) {
-            printf("%f > %f ? %d\n", a, b, a > b);
+            printf("%f > %f ? %d\n", (double) a, (double) b, a > b);
         }
     }
     printf("F\n");
@@ -409,11 +409,11 @@ int main() {
         printf("%lld\n", (int64_t)d);
     }
 
-    for(float d = -0.125; d>=-65536.0*65536.0*65536.0*65536.0*2; d*=2) {
-        printf("%g %d, %lld, %u, %llu\n", d, (int32_t)d, (int64_t)d, (uint32_t)d, (uint64_t)d);
+    for(float d = -0.125; d>=-65536.0f*65536.0f*65536.0f*65536.0f*2; d*=2) {
+        printf("%g %d, %lld, %u, %llu\n", (double) d, (int32_t)d, (int64_t)d, (uint32_t)d, (uint64_t)d);
     }
-    for(float d = 0.125; d<=65536.0*65536.0*65536.0*65536.0*2; d*=2) {
-        printf("%g %d, %lld, %u, %llu\n", d, (int32_t)d, (int64_t)d, (uint32_t)d, (uint64_t)d);
+    for(float d = 0.125; d<=65536.0f*65536.0f*65536.0f*65536.0f*2; d*=2) {
+        printf("%g %d, %lld, %u, %llu\n", (double) d, (int32_t)d, (int64_t)d, (uint32_t)d, (uint64_t)d);
     }
 
     for(double d = -0.125; d>=-65536.0*65536.0*65536.0*65536.0*2; d*=2) {
@@ -436,35 +436,35 @@ int main() {
 
 #if 1
     for (float x = 0; x < 3; x++) {
-        printf("\n ----- %f\n", x);
+        printf("\n ----- %f\n", (double) x);
         // not replaced in this version
 #if !LIB_PICO_FLOAT_PICO_VFP
-        printf("FSQRT %10.18f\n", check_close1(sqrtf, x));
+        printf("FSQRT %10.18f\n", (double) check_close1(sqrtf, x));
 #endif
 #if PICO_FLOAT_HAS_SQRTF_FAST
-        printf("FSQRT_FAST %10.18g\n", check_close1(sqrtf_fast, x));
+        printf("FSQRT_FAST %10.18g\n", (double) check_close1(sqrtf_fast, x));
 #endif
-        printf("FCOS %10.18f\n", check_close1(cosf, x));
-        printf("FSIN %10.18f\n", check_close1(sinf, x));
+        printf("FCOS %10.18f\n", (double) check_close1(cosf, x));
+        printf("FSIN %10.18f\n", (double) check_close1(sinf, x));
 #if !PICO_C_COMPILER_IS_IAR
         float s, c;
         sincosf(x, &s, &c);
-        printf("FSINCOS %10.18f %10.18f\n", s, c);
+        printf("FSINCOS %10.18f %10.18f\n", (double) s, (double) c);
 #endif
-        printf("FTAN %10.18f\n", check_close1(tanf, x));
-        printf("FATAN2 %10.18f\n", check_close2(atan2f, x, 10.f));
-        printf("FATAN2 %10.18f\n", check_close2(atan2f, 10.f, x));
-        printf("FEXP %10.18f\n", check_close1(expf, x));
-        printf("FLN %10.18f\n", check_close1(logf, x));
-        printf("POWF %10.18f\n", check_close2(powf, x, x));
+        printf("FTAN %10.18f\n", (double) check_close1(tanf, x));
+        printf("FATAN2 %10.18f\n", (double) check_close2(atan2f, x, 10.f));
+        printf("FATAN2 %10.18f\n", (double) check_close2(atan2f, 10.f, x));
+        printf("FEXP %10.18f\n", (double) check_close1(expf, x));
+        printf("FLN %10.18f\n", (double) check_close1(logf, x));
+        printf("POWF %10.18f\n", (double) check_close2(powf, x, x));
 #if !(__clang__ && __PICOLIBC__) // seems to be a buf with wrapping the extern inline trunc
-        printf("TRUNCF %10.18f\n", check1(truncf, x));
+        printf("TRUNCF %10.18f\n", (double) check1(truncf, x));
 #endif
-        printf("LDEXPF %10.18f\n", check_close2(ldexpf, x, (int) x));
-        printf("FMODF %10.18f\n", check_close2(fmodf, x, 3.0f));
+        printf("LDEXPF %10.18f\n", (double) check_close2(ldexpf, x, (int) x));
+        printf("FMODF %10.18f\n", (double) check_close2(fmodf, x, 3.0f));
 #if !PICO_C_COMPILER_IS_IAR
         sincosf(x, &s, &c);
-        printf("SINCOS %10.18f %10.18f\n", s, c);
+        printf("SINCOS %10.18f %10.18f\n", (double) s, (double) c);
         if (s != sinf(x) || c != cosf(x)) {
             printf("SINCOS mismatch\n");
             fail = true;
@@ -533,7 +533,7 @@ int main() {
     for (float a = -100.0f; a < 100.0f; a += 53.103f) {
         for (float b = -2000000.0f; b < 1000000.0f; b += 397243.5f) {
             for (float c = -700.0f; c < 1000.0f; c += 287.4f) {
-                printf("fma %f %f %f\n", a, b, c);
+                printf("fma %f %f %f\n", (double) a, (double) b, (double) c);
                 check_close3_fma(fmaf, a, b, c);
             }
         }
@@ -546,46 +546,46 @@ int main() {
 //            printf("i %d->%f\n", (int)x, (float) x);
 //        }
         for (int32_t x = -1; x; x <<= 1) {
-            printf("i %d->%f\n", x, (float) x);
+            printf("i %d->%f\n", x, (double) x);
             check1_vfp_unwrapped(__aeabi_i2f, x);
         }
         for (int32_t x = 1; x; x <<= 1) {
-            printf("i %d->%f\n", x, (float) x);
+            printf("i %d->%f\n", x, (double) x);
             check1_vfp_unwrapped(__aeabi_i2f, x);
             y = x << 1;
         }
         for (int64_t x = 1; x; x <<= 1) {
-            printf("i %lld->%f\n", x, (float) x);
+            printf("i %lld->%f\n", x, (double) x);
             check1_vfp_unwrapped(__aeabi_l2f, x);
             y = x << 1;
         }
         for (int64_t x = -1; x; x <<= 1) {
-            printf("i %lld->%f\n", x, (float) x);
+            printf("i %lld->%f\n", x, (double) x);
             check1_vfp_unwrapped(__aeabi_l2f, x);
             y = x << 1;
         }
-        printf("d %d->%f\n", y, (float) y);
+        printf("d %d->%f\n", y, (double) y);
     }
 
     {
         uint32_t y;
         for(uint32_t x = 1; x; x <<= 1) {
-            printf("u %u->%f\n", x, (float)x);
+            printf("u %u->%f\n", x, (double)x);
             check1_vfp_unwrapped(__aeabi_ui2f, x);
             y = x << 1;
         }
-        printf("u %u->%f\n", y, (float)y);
+        printf("u %u->%f\n", y, (double)y);
     }
     for(int64_t x = 1; x !=0; x <<= 1u) {
-        printf("%lld->%f\n", x, (float)x);
+        printf("%lld->%f\n", x, (double)x);
         check1_vfp_unwrapped(__aeabi_l2f, x);
     }
     for(float x = -4294967296.f * 4294967296.f; x>=0.5f; x/=2.f) {
-        printf("f %f->%lld\n", x, (int64_t)x);
+        printf("f %f->%lld\n", (double) x, (int64_t)x);
         check1_vfp_unwrapped(__aeabi_f2lz, x);
     }
     for(float x = 4294967296.f * 4294967296.f * 2.f; x>=0.5f; x/=2.f) {
-        printf("f2i64 %f->%lld\n", x, (int64_t)x);
+        printf("f2i64 %f->%lld\n", (double) x, (int64_t)x);
         if ((double)x >= (double)INT64_MAX) {
 #if TEST_SATURATION
             test_assert(__aeabi_f2lz(x) == INT64_MAX);
@@ -599,11 +599,11 @@ int main() {
         }
     }
     for(float x = -4294967296.f * 4294967296.f; x<=-0.5f; x/=2.f) {
-        printf("f2i32 %f->%d\n", x, (int32_t)x);
+        printf("f2i32 %f->%d\n", (double) x, (int32_t)x);
         check1_vfp_unwrapped(__aeabi_f2iz, x);
     }
     for(float x = 4294967296.f * 4294967296.f; x>=0.5f; x/=2.f) {
-        printf("f2i32 %f->%d\n", x, (int32_t)x);
+        printf("f2i32 %f->%d\n", (double) x, (int32_t)x);
         if ((double)x >= (double)INT32_MAX) {
 #if TEST_SATURATION
             test_assert(__aeabi_f2iz(x) == INT32_MAX);
@@ -620,8 +620,8 @@ int main() {
     for (float x = 1; x < 11; x += 2) {
         float f = x * x;
         float g = 1.0f / x;
-        printf("%g %10.18g %10.18g, %10.18g, %10.18g %10.18g\n", x, f, x + 0.37777777777777777777777777777f,
-               x - 0.377777777777777777777777777777f, g, 123456789.0f / x);
+        printf("%g %10.18g %10.18g, %10.18g, %10.18g %10.18g\n", (double) x, (double) f, (double) (x + 0.37777777777777777777777777777f),
+               (double) (x - 0.377777777777777777777777777777f), (double) g, (double) (123456789.0f / x));
         check2_vfp_unwrapped(__aeabi_fmul, x, x);
         check2_vfp_unwrapped(__aeabi_fdiv, 1.0f, x);
 #if PICO_FLOAT_HAS_FDIV_FAST
