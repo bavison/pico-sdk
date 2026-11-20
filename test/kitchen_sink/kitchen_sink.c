@@ -176,10 +176,10 @@ int main(void) {
     hard_assert(!mutex_try_enter(&mutex, NULL));
     hard_assert(recursive_mutex_try_enter(&recursive_mutex, NULL));
     hard_assert(recursive_mutex_try_enter(&recursive_mutex, NULL));
-    printf("%f\n", foox(1.3f, 2.6f));
+    printf("%f\n", (double) foox(1.3f, 2.6f));
     printf("%u %u\n", const_funcs_returning_int(3.7f, 7), non_const_funcs_returning_int(3.7f, 7));
 #if PICO_FLOAT_HAS_FIX32_TO_FLOAT_CONVERSIONS
-    printf("%f %f\n", const_funcs_returning_float(7), non_const_funcs_returning_float(7));
+    printf("%f %f\n", (double) const_funcs_returning_float(7), (double) non_const_funcs_returning_float(7));
 #endif
 #ifdef EXTRA_DATA_SECTION
     extern uint32_t __extra_end_variable__;

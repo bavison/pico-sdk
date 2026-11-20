@@ -524,8 +524,8 @@ int main() {
                 }
                 float f = (float) d0;
                 double d = (double) f0;
-                printf("f2d %f %08"PRIx32" -> %g %016"PRIx64"\n", f0, *(uint32_t *) &f0, d, *(uint64_t *) &d);
-                printf("d2f %f %016"PRIx64" -> %f %08"PRIx32"\n", d0, *(uint64_t *) &d0, f, *(uint32_t *) &f);
+                printf("f2d %f %08"PRIx32" -> %g %016"PRIx64"\n", (double) f0, *(uint32_t *) &f0, d, *(uint64_t *) &d);
+                printf("d2f %f %016"PRIx64" -> %f %08"PRIx32"\n", d0, *(uint64_t *) &d0, (double) f, *(uint32_t *) &f);
             }
         }
     }
@@ -565,7 +565,7 @@ int main() {
             check1(__aeabi_l2d, x);
             y = x << 1;
         }
-        printf("d %d->%f\n", y, (float) y);
+        printf("d %d->%f\n", y, (double) y);
     }
 
     {
