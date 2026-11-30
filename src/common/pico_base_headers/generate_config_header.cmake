@@ -5,9 +5,9 @@ string(TOUPPER ${PICO_PLATFORM} PICO_PLATFORM_UPPER)
 string(REGEX REPLACE "-" "_" PICO_PLATFORM_UPPER "${PICO_PLATFORM_UPPER}")
 
 macro(add_header_content_from_var VAR)
-    set(header_content "${header_content}\n\n// based on ${VAR}:\n")
+    set(header_content "${header_content}\n\n// based on ${VAR}:\n\n")
     foreach(var IN LISTS ${VAR})
-        set(header_content "${header_content}\n#include \"${var}\"")
+        set(header_content "${header_content}#include \"${var}\"\n")
     endforeach()
 endmacro()
 
