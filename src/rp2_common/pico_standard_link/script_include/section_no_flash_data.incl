@@ -96,10 +96,7 @@ SECTIONS
         __tls_end = .;
     } > RAM
 
-    /* workaround RISC-V GNU linker bug with spacer section (otherwise it places .bss over .tbss) */
-    .tbss_space (NOLOAD) : {
-        . = __bss_start__ + SIZEOF(.tbss);
-    } > RAM
+    INCLUDE "section_tbss_space.incl"
 
     .bss (NOLOAD) : {
         . = ALIGN(4);

@@ -28,6 +28,7 @@ INCLUDE "memmap_no_flash.incl"
  *         ├── section_xip_ram.incl                      rp2_common/pico_standard_link
  *         ├── sections_no_flash_data.incl               rp2_common/pico_standard_link
  *         │   ├── section_no_flash_data.incl            rp2_common/pico_standard_link
+ *         │   │   └── section_tbss_space.incl           rp2_common/pico_standard_link
  *         │   ├── section_uninitialized_data.incl       rp2_common/pico_standard_link
  *         │   ├── section_tls.incl                      rp2_common/pico_standard_link
  *         │   └── section_persistent_data.incl          rp2_common/pico_standard_link

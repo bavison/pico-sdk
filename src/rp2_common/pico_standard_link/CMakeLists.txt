@@ -8,6 +8,9 @@ if (NOT TARGET pico_standard_link)
     pico_register_common_scope_var(PICO_LINKER_SCRIPT_INCLUDE_DIRS)
 
     # add the default linker script include directories
+    if ("${CMAKE_GENERATOR}" STREQUAL "IAR Embedded Workbench for Arm")
+        list(APPEND PICO_LINKER_SCRIPT_INCLUDE_DIRS ${CMAKE_CURRENT_LIST_DIR}/script_include/iar)
+    endif()
     list(APPEND PICO_LINKER_SCRIPT_INCLUDE_DIRS ${CMAKE_CURRENT_LIST_DIR}/script_include)
 
     # pico_add_link_depend(TARGET dependency)

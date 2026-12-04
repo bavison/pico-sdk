@@ -1,0 +1,4 @@
+/* IAR version of section_tbss_space.incl: intentionally empty. ILINK always
+   allocates address space for thread-local zero-initialised sections, so
+   unlike GNU ld, no spacer is needed after .tbss.
+*/

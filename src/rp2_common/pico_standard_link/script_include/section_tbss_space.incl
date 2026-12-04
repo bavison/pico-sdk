@@ -1,0 +1,14 @@
+/* Included from within a SECTIONS command, directly after the .tbss output
+   section.
+
+   GNU ld treats an output section of thread-local NOBITS data (.tbss) as
+   occupying no address space, since in the ELF TLS model it only forms
+   part of the template for each thread's TLS block. However, when
+   PICO_THREAD_LOCAL_MODE_GLOBAL is selected, the thread-local variables
+   live at their .tbss addresses, so reserve a region of that size here
+   to stop .bss being placed over them.
+*/
+
+    .tbss_space (NOLOAD) : {
+        . = __bss_start__ + SIZEOF(.tbss);
+    } > RAM
