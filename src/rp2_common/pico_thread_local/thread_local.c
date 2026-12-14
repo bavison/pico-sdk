@@ -140,7 +140,7 @@ static __used void *_init_core_local_tls(void) {
 
 #if PICO_THREAD_LOCAL_THREAD_POINTER_VIA_ARM_EABI
 IAR_Pragma("diag_suppress=Pe940") // the assembly code returns the value
-uint32_t __attribute__((naked)) __aeabi_read_tp(void) {
+void *__attribute__((naked)) __aeabi_read_tp(void) {
 #if !__ARM_ARCH_6M__
     pico_default_asm_volatile(
         "push {r1,lr}           /* Save R1 (and LR) */\n"
@@ -301,7 +301,7 @@ static inline void _defer_core_local_init(void) {
 #if PICO_THREAD_LOCAL_SUPPORT_THREAD_POINTER
 #if PICO_THREAD_LOCAL_THREAD_POINTER_VIA_ARM_EABI
 // naked as we must preserve all regs
-uint32_t __weak __attribute__((naked)) __aeabi_read_tp(void) {
+void *__weak __attribute__((naked)) __aeabi_read_tp(void) {
     pico_default_asm_volatile(
         ".weak __tls_start\n"
         "push {r1,lr}\n"
