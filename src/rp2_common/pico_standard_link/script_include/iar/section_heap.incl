@@ -1,0 +1,28 @@
+/* IAR version of section_heap.incl
+
+   ICF files can't reserve an amount of space that depends upon the size of
+   another block, so core 1's TLS block is carved out of the start of the heap.
+
+    Defines the following symbols for use by code:
+    __tls1_base
+    __end__
+    __HeapLimit
+
+    CORE1_TLS_ALIGN may be defined to set the alignment of core 1's TLS block.
+    It must be a power of 2, at least as large as the alignment of the most
+    strictly aligned thread-local variable (which can't be determined here).
+*/
+
+SECTIONS
+{
+    .heap DEFINED(HEAP_LOC) ? HEAP_LOC : . (NOLOAD):
+    {
+        KEEP(*(.heap*))
+    } > RAM
+
+    __core1_tls_align = DEFINED(CORE1_TLS_ALIGN) ? CORE1_TLS_ALIGN : 32;
+    __tls1_base = (ADDR(.heap) + __core1_tls_align - 1) & ~(__core1_tls_align - 1);
+
+    __end__ = __tls1_base + SIZEOF("__iar_tls$$DATA");
+    __HeapLimit = DEFINED(HEAP_LIMIT) ? HEAP_LIMIT : ORIGIN(RAM) + LENGTH(RAM);
+}

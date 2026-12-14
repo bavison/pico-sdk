@@ -1,0 +1,19 @@
+/* IAR version of section_tls.incl
+
+   With --threaded_lib, ILINK gathers the contents of .tdata and .tbss into a
+   block of its own, __iar_tls$$DATA. If there are no thread-local variables,
+   its address and size read as 0.
+
+    Defines the following symbols for use by code:
+    __arm32_tls_tcb_offset
+    __tls0_base (__tls1_base is defined in section_heap.incl)
+*/
+
+SECTIONS
+{
+    /* ILINK generates TLS offsets relative to the start of the TLS block */
+    __arm32_tls_tcb_offset = 0;
+
+    /* Core 0 uses the TLS block in place */
+    __tls0_base = ADDR("__iar_tls$$DATA");
+}
