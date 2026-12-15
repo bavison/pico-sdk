@@ -146,7 +146,7 @@ void *__attribute__((naked)) __aeabi_read_tp(void) {
         "push {r1,lr}           /* Save R1 (and LR) */\n"
         "ldr r1,=0xd0000000     /* Address of SIO->CPUID */\n"
         "ldr r1,[r1]            /* Fetch active core */\n"
-        "ldr r0,=%0             /* Address of __tls array */\n"
+        "ldr r0,=%c0            /* Address of __tls array */\n"
         "ldr r0,[r0,r1,lsl #2]         /* Fetch __tls[CPUID] */\n"
         "cbz r0, 1f\n"
         "pop {r1,pc}\n"           /* Restore R1 and return  */
@@ -162,7 +162,7 @@ void *__attribute__((naked)) __aeabi_read_tp(void) {
         "push {r1,lr}           /* Save R1 (and LR) */\n"
         "ldr r1,=0xd0000000     /* Address of SIO->CPUID */\n"
         "ldr r1,[r1]            /* Fetch active core */\n"
-        "ldr r0,=%0             /* Address of __tls array */\n"
+        "ldr r0,=%c0            /* Address of __tls array */\n"
         "lsls r1, #2\n"
         "ldr r0,[r0,r1]         /* Fetch __tls[CPUID] */\n"
         "cmp r0, #0\n"
