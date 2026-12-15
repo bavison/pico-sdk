@@ -110,6 +110,29 @@ void *__data_GetMemChunk(void) {
     *(size_t *)start = end - start;
     return (void *)start;
 }
+
+// When using its threaded library, DLIB requires us to implement its locks.
+// Without pico_multicore, there is nothing to protect against.
+// TODO: these need a proper implementation when using pico_multicore
+#include <DLib_Threads.h>
+
+void __iar_system_Mtxinit(__unused __iar_Rmtx *m) {}
+void __iar_system_Mtxdst(__unused __iar_Rmtx *m) {}
+void __iar_system_Mtxlock(__unused __iar_Rmtx *m) {}
+void __iar_system_Mtxunlock(__unused __iar_Rmtx *m) {}
+
+void __iar_file_Mtxinit(__unused __iar_Rmtx *m) {}
+void __iar_file_Mtxdst(__unused __iar_Rmtx *m) {}
+
+#if !LIB_PICO_MULTICORE
+void __iar_file_Mtxlock(__unused __iar_Rmtx *m) {}
+void __iar_file_Mtxunlock(__unused __iar_Rmtx *m) {}
+
+void __iar_Initdynamiclock(__unused __iar_Rmtx *m) {}
+void __iar_Dstdynamiclock(__unused __iar_Rmtx *m) {}
+void __iar_Lockdynamiclock(__unused __iar_Rmtx *m) {}
+void __iar_Unlockdynamiclock(__unused __iar_Rmtx *m) {}
+#endif
 #endif
 
 #if !PICO_C_COMPILER_IS_ARMCLANG && !PICO_C_COMPILER_IS_IAR
