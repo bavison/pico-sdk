@@ -88,6 +88,30 @@ __weak void *_sbrk(int incr) {
     return (void *) prev_heap_end;
 }
 
+#if PICO_C_COMPILER_IS_IAR
+// DLIB calls this to obtain memory for the heap, until it returns NULL. The
+// default implementation returns the contents of a linker block called HEAP,
+// which we don't have. The chunk must be at least 8-byte aligned, and its first
+// word must hold its size.
+void *__data_GetMemChunk(void);
+void *__data_GetMemChunk(void) {
+    extern char __end__, __HeapLimit; /* Set by linker.  */
+    static bool done;
+
+    if (done)
+        return NULL;
+    done = true;
+
+    uintptr_t start = ((uintptr_t)&__end__ + 7) & ~(uintptr_t)7;
+    uintptr_t end = (uintptr_t)&__HeapLimit & ~(uintptr_t)7;
+    if (end <= start)
+        return NULL;
+
+    *(size_t *)start = end - start;
+    return (void *)start;
+}
+#endif
+
 #if !PICO_C_COMPILER_IS_ARMCLANG && !PICO_C_COMPILER_IS_IAR
 
 static int64_t epoch_time_us_since_boot;
