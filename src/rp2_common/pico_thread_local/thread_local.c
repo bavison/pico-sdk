@@ -138,6 +138,18 @@ static __used void *_init_core_local_tls(void) {
     return (uint8_t *)tls - TLS_ADJUST;
 }
 
+#if PICO_C_COMPILER_IS_IAR
+#include <DLib_Threads.h>
+
+// The IAR runtime library initializes the thread-local variables for core 0 at the same time as .data and .bss.
+// This is redundant, as _init_core_local_tls will initialize them when they are first used. It is also too early
+// on RP2040, because it calls memcpy, which by default does not work until __aeabi_mem_init has been called.
+// Override it to do nothing.
+void const *__iar_cstart_tls_init(void const *p) {
+    return p;
+}
+#endif
+
 #if PICO_THREAD_LOCAL_THREAD_POINTER_VIA_ARM_EABI
 IAR_Pragma("diag_suppress=Pe940") // the assembly code returns the value
 void *__attribute__((naked)) __aeabi_read_tp(void) {
