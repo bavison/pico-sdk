@@ -274,5 +274,11 @@ void runtime_init(void) {
     for (uintptr_t *p = &__relocated_init_array_start; p < &__relocated_init_array_end; ++p) {
         ((void(*)(void))((uintptr_t) p + *p))();
     }
+    /* ... and constructors for core 0's thread-local objects */
+    extern uintptr_t __init_array_tls_start;
+    extern uintptr_t __init_array_tls_end;
+    for (uintptr_t *p = &__init_array_tls_start; p < &__init_array_tls_end; ++p) {
+        ((void(*)(void))((uintptr_t) p + *p))();
+    }
 #endif
 }

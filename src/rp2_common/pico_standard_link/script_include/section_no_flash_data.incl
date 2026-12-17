@@ -60,6 +60,10 @@ SECTIONS
         PROVIDE_HIDDEN (__relocated_init_array_start = .);
         *(.relocated_init_array)
         PROVIDE_HIDDEN (__relocated_init_array_end = .);
+        /* ... and so do its constructors for thread-local objects */
+        PROVIDE_HIDDEN (__init_array_tls_start = .);
+        *(.init_array_tls)
+        PROVIDE_HIDDEN (__init_array_tls_end = .);
 
         . = ALIGN(4);
         /* finit data */

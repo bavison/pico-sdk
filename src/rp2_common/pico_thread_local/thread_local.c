@@ -148,6 +148,15 @@ static __used void *_init_core_local_tls(void) {
 void const *__iar_cstart_tls_init(void const *p) {
     return p;
 }
+
+// Call the constructors of all file-scope C++ thread-local objects, to construct the current thread's copies of them
+static inline void _call_tls_constructors(void) {
+    extern uintptr_t __init_array_tls_start;
+    extern uintptr_t __init_array_tls_end;
+    for (uintptr_t *p = &__init_array_tls_start; p < &__init_array_tls_end; ++p) {
+        ((void(*)(void))((uintptr_t) p + *p))();
+    }
+}
 #endif
 
 #if PICO_THREAD_LOCAL_THREAD_POINTER_VIA_ARM_EABI
@@ -285,6 +294,23 @@ void* __emutls_get_address(void* obj) {
 // on RISC-V as it is an optimization flag not a behavioral flag (i.e. it is intended to be set to 0
 // if you don't need it vs don't want it)
 #define _RUNTIME_INIT_PER_CORE_TLS_SETUP_IMPL _init_core_local_tls
+#elif PICO_C_COMPILER_IS_IAR && LIB_PICO_MULTICORE
+#if !PICO_THREAD_LOCAL_CORE1_REINITIALIZE
+#warning PICO_THREAD_LOCAL_CORE1_REINITIALIZE=0 is ignored for IAR
+#endif
+// IAR does not construct file-scope C++ thread-local objects when they are first used, but expects their constructors
+// to be called when each thread starts. For core 0, runtime_init does this after constructing the global objects. For
+// core 1, we do it here. Since this code is needed for the first launch of core 1 anyway, it costs nothing to
+// reinitialize on later launches too, so PICO_THREAD_LOCAL_CORE1_REINITIALIZE has no effect.
+static inline void _construct_core1_tls(void) {
+    if (get_core_num() == 0) return; // too early for core 0, as global objects haven't been constructed yet
+    // Discard any values from a previous launch. The compiler calls our __aeabi_read_tp whenever a thread-local
+    // variable is accessed, including by the constructors. The next call will see that this is 0 and initialize
+    // them all.
+    __tls_adjusted_by_core[1] = 0;
+    _call_tls_constructors();
+}
+#define _RUNTIME_INIT_PER_CORE_TLS_SETUP_IMPL _construct_core1_tls
 #elif PICO_THREAD_LOCAL_CORE1_REINITIALIZE
 static inline void _defer_core_local_init(void) {
     // note that __tls_adjusted is in .bss, so on core 0 init it is definitely 0 already, so no need to set it to 0
