@@ -15,9 +15,10 @@
 #error Only one of PICO_THREAD_LOCAL_MODE_PER_THREAD and PICO_THREAD_LOCAL_MODE_GLOBAL and PICO_THREAD_LOCAL_MODE_NONE may be specified
 #endif
 
-#if !PICO_THREAD_LOCAL_MODE_PER_THREAD
+#if !PICO_THREAD_LOCAL_MODE_PER_THREAD && !PICO_C_COMPILER_IS_IAR
 // if not using per-thread mode we use tdata and tbss directly, so don't waste space on them.
 // this is a bit of a hacky way of telling the linker this info!
+// (not needed for IAR, as its linker only creates a TLS block if given --threaded_lib, i.e. in per-thread mode)
 char __used __attribute__((section(".tlsX_not_needed_marker"))) _tlsX_not_needed_marker;
 #endif
 
