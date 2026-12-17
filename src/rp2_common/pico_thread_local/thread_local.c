@@ -343,7 +343,10 @@ static inline void _defer_core_local_init(void) {
 #define _SET_TLS_IMPL(tls) ((void)tls)
 
 #if PICO_THREAD_LOCAL_SUPPORT_THREAD_POINTER
-#if PICO_THREAD_LOCAL_THREAD_POINTER_VIA_ARM_EABI
+#if PICO_C_COMPILER_IS_IAR
+// nothing to do, as without --threaded_lib, the IAR linker uses the variables' absolute addresses as their offsets,
+// and replaces __aeabi_read_tp with a library function which returns 0
+#elif PICO_THREAD_LOCAL_THREAD_POINTER_VIA_ARM_EABI
 // naked as we must preserve all regs
 void *__weak __attribute__((naked)) __aeabi_read_tp(void) {
     pico_default_asm_volatile(
