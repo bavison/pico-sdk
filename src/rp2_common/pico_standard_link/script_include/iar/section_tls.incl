@@ -8,7 +8,7 @@
     Defines the following symbols for use by code:
     __arm32_tls_tcb_offset
     __tls0_base (__tls1_base is defined in section_heap.incl)
-    __tdata_size, __tdata_source, __tbss_size
+    __tls_size, __tdata_size, __tdata_source, __tbss_size
 */
 
 SECTIONS
@@ -19,6 +19,7 @@ SECTIONS
     /* Core 0 uses the TLS block in place */
     __tls0_base = ADDR("__iar_tls$$DATA");
 
+    __tls_size = SIZEOF("__iar_tls$$DATA");
     __tdata_source = ADDR("__iar_tls$$INIT_DATA");
     __tdata_size = SIZEOF("__iar_tls$$INIT_DATA");
     /* This includes any padding between .tdata and .tbss */

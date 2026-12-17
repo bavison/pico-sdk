@@ -133,7 +133,12 @@ static __used void *_init_core_local_tls(void) {
     extern uint8_t __tls0_base[], __tls1_base[];
     static void * const __tls_bases[2] = { __tls0_base, __tls1_base };
     void *tls = __tls_bases[get_core_num()];
+#if PICO_C_COMPILER_IS_IAR && PICO_THREAD_LOCAL_PROVIDE_INIT_TLS
+    // Don't call constructors here: they are called when each core starts, and it may be one of them which got us here
+    _INIT_TLS_IMPL(tls);
+#else
     _init_tls(tls);
+#endif
     _set_tls(tls);
     return (uint8_t *)tls - TLS_ADJUST;
 }
@@ -363,6 +368,24 @@ static inline void _global_tp_init(void) {
 void _init_tls(void *tls) {
     // we expect an impl in this case
     _INIT_TLS_IMPL(tls);
+#if PICO_C_COMPILER_IS_IAR && PICO_THREAD_LOCAL_MODE_PER_THREAD
+    // IAR does not construct file-scope C++ thread-local objects when they are first used, so do it now. The new thread
+    // isn't running yet, so temporarily make its variables the current ones.
+    //
+    // Interrupts must be disabled while we do this. Otherwise, an RTOS could switch threads part way through, and when
+    // it switched back, it would call _set_tls with the calling thread's own TLS block, not the one we are
+    // initializing. The remaining constructors would then overwrite the calling thread's variables. The calling thread
+    // could also resume on the other core, in which case we would restore the wrong core's pointer below.
+    //
+    // This does mean that the constructors must not block, for example by waiting for a mutex held by another thread.
+    uint32_t save = save_and_disable_interrupts();
+    void **current = &__tls_adjusted_by_core[get_core_num()];
+    void *previous = *current;
+    *current = (uint8_t *)tls - TLS_ADJUST;
+    _call_tls_constructors();
+    *current = previous;
+    restore_interrupts(save);
+#endif
 }
 #endif
 
