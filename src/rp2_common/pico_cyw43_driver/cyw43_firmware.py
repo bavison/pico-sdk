@@ -19,7 +19,9 @@
 import sys
 import re
 
-assert len(sys.argv) == 3
+# The optional third argument is the assembler directive used to define bytes
+assert len(sys.argv) in (3, 4)
+byte_directive = sys.argv[3] if len(sys.argv) == 4 else ".byte"
 
 FIRMWARE_ALIGN = 512
 CLM_ALIGN = 4
@@ -88,4 +90,4 @@ data = pad(
 
 with open(sys.argv[2], "w") as f:
     for b in data:
-        f.write(f".byte 0x{b:02x}\n")
+        f.write(f" {byte_directive} 0x{b:02x}\n")
