@@ -15,7 +15,9 @@
 
 .section .wifi_fw, "a"
 .global _start
+.global _entry_point // the name IAR builds expect
 _start:
+_entry_point:
 .word 0
 .word 0
 .word 0
