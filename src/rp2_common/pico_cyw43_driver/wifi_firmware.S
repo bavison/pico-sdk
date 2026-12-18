@@ -61,7 +61,7 @@ _lm_item:
 .word PICOBIN_BLOCK_MARKER_END
 embedded_block_end:
 
-#include "firmware_blob.S"
+#include "firmware_blob.inc"
 
 // The load map length must be a whole number of words
 .p2align 2
