@@ -249,8 +249,16 @@ if (EXISTS ${PICO_CYW43_DRIVER_PATH}/${CYW43_DRIVER_TEST_FILE})
                 PICO_CRT0_IMAGE_TYPE_TBYB=1
                 )
 
+        # The linker script has to be specified twice, because these executables
+        # don't link pico_standard_link:
+        # 1) For GCC and Clang, as a linker option. Normally pico_standard_link
+        #    would add this.
         target_link_options(${TARGET}_wifi_firmware PRIVATE -nostartfiles -nodefaultlibs LINKER:--script=${PICO_CYW43_DRIVER_CURRENT_PATH}/wifi_firmware.ld)
         target_link_options(${TARGET}_wifi_firmware_tbyb PRIVATE -nostartfiles -nodefaultlibs LINKER:--script=${PICO_CYW43_DRIVER_CURRENT_PATH}/wifi_firmware.ld)
+        # 2) For IAR, as a target property. pico_add_extra_outputs (below) reads
+        #    this to find which linker script to translate to IAR's format.
+        pico_set_linker_script(${TARGET}_wifi_firmware ${PICO_CYW43_DRIVER_CURRENT_PATH}/wifi_firmware.ld)
+        pico_set_linker_script(${TARGET}_wifi_firmware_tbyb ${PICO_CYW43_DRIVER_CURRENT_PATH}/wifi_firmware.ld)
 
         target_link_libraries(${TARGET}_wifi_firmware boot_picobin_headers pico_base_headers)
         target_link_libraries(${TARGET}_wifi_firmware_tbyb boot_picobin_headers pico_base_headers)
