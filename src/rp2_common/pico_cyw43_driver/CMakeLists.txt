@@ -198,6 +198,9 @@ if (EXISTS ${PICO_CYW43_DRIVER_PATH}/${CYW43_DRIVER_TEST_FILE})
                 message(FATAL_ERROR "RP2040 does not support storing wi-fi firmware in partitions")
         endif()
         target_compile_definitions(${TARGET} PRIVATE CYW43_USE_FIRMWARE_PARTITION=1)
+        # cyw43_partition_firmware.h uses variable-length array types, which not
+        # all toolchains enable by default
+        set_target_properties(${TARGET} PROPERTIES PICO_ALLOW_VLA TRUE)
 
         if (NOT OPTS_NO_EMBEDDED_PT)
             get_target_property(picotool_embed_pt ${TARGET} PICOTOOL_EMBED_PT)

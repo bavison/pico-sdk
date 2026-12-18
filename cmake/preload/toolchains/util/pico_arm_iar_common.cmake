@@ -53,6 +53,12 @@ set(CMAKE_IAR_ASM_DIAG_SUPPRESS         "12")
 set(CMAKE_IAR_ILINK_ICF_FILE            "$<TARGET_PROPERTY:LDTRANS_GENERATED_SCRIPT>.icf")
 set(CMAKE_IAR_ILINK_PROGRAM_ENTRY_LABEL "_entry_point")
 
+# Variable-length arrays are disabled by default. The PICO_ALLOW_VLA target
+# property enables them for an individual executable. It can also be inherited
+# from a library, by setting INTERFACE_PICO_ALLOW_VLA to TRUE on the library
+# and adding PICO_ALLOW_VLA to its COMPATIBLE_INTERFACE_BOOL property.
+set(CMAKE_IAR_C_ALLOW_VLA               "$<BOOL:$<TARGET_PROPERTY:PICO_ALLOW_VLA>>")
+
 # Per-thread TLS requires the threaded runtime library ("Enable thread support
 # in library", i.e. --threaded_lib), so that ILINK resolves TLS offsets
 # relative to the TLS block rather than to absolute addresses. This also makes
